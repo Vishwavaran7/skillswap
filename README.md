@@ -1,6 +1,6 @@
 # SkillSwap Community — Next.js 15 & Supabase Skill Sharing Platform
 
-[![SkillSwap Live](https://img.shields.io/badge/SkillSwap-Vercel-00e5ff?style=for-the-badge&logo=vercel)](https://skillswap-community.vercel.app/)
+[![SkillSwap Live](https://img.shields.io/badge/SkillSwap-Live-00e5ff?style=for-the-badge&logo=vercel)](https://skillswap-community-seven.vercel.app)
 [![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-7c3aed?style=for-the-badge&logo=github)](https://github.com/Vishwavaran7/skillswap)
 [![Next.js](https://img.shields.io/badge/Next.js-16.2-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![Supabase](https://img.shields.io/badge/Supabase-Database-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
