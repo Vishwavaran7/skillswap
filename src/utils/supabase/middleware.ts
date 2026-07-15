@@ -6,7 +6,6 @@ export async function updateSession(request: NextRequest) {
     request,
   })
 
-  // Skip the Supabase auth refresh entirely if env vars are missing
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     return supabaseResponse
   }
@@ -32,13 +31,9 @@ export async function updateSession(request: NextRequest) {
     }
   )
 
-  // NOTE: We intentionally do NOT call supabase.auth.getUser() here.
-  // That network call hangs indefinitely when Supabase is unreachable or
-  // the connection is slow, which blocks every page load.
-  // Instead we use the supabase client only for cookie management (above),
-  // and each page/component calls getUser() client-side where it can handle
-  // loading states gracefully.
-  void supabase // prevent "unused variable" lint error
+  // Refresh session so auth.uid() works correctly in API routes and server components
+  await supabase.auth.getUser()
 
   return supabaseResponse
 }
+

@@ -31,19 +31,37 @@ export default function AuthPage() {
           return
         }
 
-        const { error } = await supabase.auth.signUp({
+        const { data: signUpData, error } = await supabase.auth.signUp({
           email,
           password,
           options: {
             data: {
               username: username,
-              full_name: username, // Default full name to nickname
+              full_name: username,
             },
             emailRedirectTo: `${window.location.origin}/auth/callback`,
           },
         })
         if (error) throw error
-        toast.success("Account created! Check your email to confirm.")
+
+        // If email confirmation is disabled, session is returned immediately
+        if (signUpData.session && signUpData.user) {
+          // Create profile row immediately (no email callback = no profile auto-creation)
+          await supabase.from('profiles').upsert(
+            {
+              id: signUpData.user.id,
+              username: username,
+              full_name: username,
+              updated_at: new Date().toISOString(),
+            },
+            { onConflict: 'id', ignoreDuplicates: true }
+          )
+          toast.success("Account created! Welcome to SkillSwap. 🎉")
+          router.push("/dashboard")
+          router.refresh()
+        } else {
+          toast.success("Account created! Check your email to confirm.")
+        }
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email,
